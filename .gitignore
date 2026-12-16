@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+DynamicEUA/
+*.pt
+*.mdl
+events.out.tfevents*
+.DS_Store

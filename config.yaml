@@ -1,0 +1,47 @@
+train:
+  batch_size: 128          # paper setting
+  accum_steps: 1           # gradient accumulation; effective batch = batch_size * accum_steps
+  auto_resume: True        # resume from <dir_name>/latest.pt if present
+  use_cuda: True
+  lr: 1.0e-4
+  lr_decay: 0.96           # multiplied every epoch
+  beta: 0.9                # only used by REINFORCE training
+  max_grad_norm: 2.
+  epochs: 100
+  train_type: 'SCST'       # self-critical sequence training (on-policy, no replay buffer)
+  wait_best_reward_epoch: 20
+  save_model_epoch_interval: 5
+  dir_name: 'DynamicEUA'   # datasets and checkpoints are written here
+  device: 'cuda:0'         # falls back to CPU automatically when CUDA is unavailable
+
+data:
+  x_end: 0.5               # 50% of the simulated area
+  y_end: 1
+  miu: 35                  # mean server capacity per resource
+  sigma: 10                # capacity standard deviation
+  max_cov: 1.5             # coverage radius
+  total_sec: 100           # billing intervals per episode
+  user_num_per_sec: 10     # average user arrivals per billing interval
+  user_stay_miu: 30        # average session duration (billing intervals)
+  user_stay_sigma: 10
+  data_size:
+    train: 10000
+    valid: 1000
+    test: 1000
+
+model:
+  hidden_dim: 256
+  exploration_c: 10        # initial softmax scale (kept for backward compatibility)
+  temperature_start: 2.0   # softmax temperature tau at epoch 0
+  temperature_end: 1.0     # softmax temperature tau at the last anneal epoch
+  temperature_anneal_epochs: 100   # linear annealing: 2.0 -> 1.0 over 100 epochs
+  server_embedding_type: 'gnn'
+  user_embedding_type: 'linear'
+  decoder_type: 'pointer'  # paper setting: pointer-only decoder (no glimpse)
+  gnn_layers: 1
+  need_continue: False
+  continue_lr: 0
+  continue_model_filename: ''
+
+env:
+  capacity_reward_rate: 0.5  # gamma: weight of the resource-utilization term

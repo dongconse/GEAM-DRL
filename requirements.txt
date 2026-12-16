@@ -1,0 +1,6 @@
+torch
+numpy==1.24.3
+pyyaml
+tqdm
+tensorboard
+matplotlib
