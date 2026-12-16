@@ -8,9 +8,6 @@ This repository contains the **training pipeline and the dataset generator** onl
 - `generate_dataset.py` — generates and caches the dynamic EUA dataset;
 - model, environment and data utilities required by the above.
 
-Baseline implementations and the per-user decision-time evaluation scripts are
-intentionally not included.
-
 ## Requirements
 
 Python 3.11 (or 3.10+) and PyTorch. DGL is not required: the GNN server encoder is
