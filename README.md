@@ -95,7 +95,6 @@ Resume: set `model.need_continue: True` and `model.continue_model_filename` to a
 Each episode covers 100 billing intervals. The agent sequentially assigns arriving
 users to edge servers; the per-interval reward combines user experience and resource
 utilization, and the episode return is the average over the billing intervals. The
-whole trajectory shares this scalar return (no per-step reward and no discounting).
-SCST updates the policy with the advantage between the sampled rollout and a greedy
-rollout of the same episode, using one policy network (no separate critic).
+whole trajectory shares this scalar return. SCST updates the policy with the advantage between the sampled rollout and a greedy
+rollout of the same episode, using one policy network.
 
