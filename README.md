@@ -21,8 +21,6 @@ pip install torch --index-url https://download.pytorch.org/whl/cu118
 pip install numpy==1.24.3 pyyaml tqdm tensorboard matplotlib
 ```
 
-CPU-only machines can install the CPU build of PyTorch and set `train.device: 'cpu'`;
-`train.py` falls back to CPU automatically when CUDA is unavailable.
 
 ## Project structure
 
